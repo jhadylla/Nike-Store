@@ -29,12 +29,6 @@
             <li class="nav-item"><a class="nav-link" href="pages/meia.html">Meias</a></li>
             <li class="nav-item"><a class="nav-link" href="pages/roupa.html">Roupas</a></li>
             <li class="nav-item"><a class="nav-link" href="#equipe">Equipe</a></li>
-            
-            <li class="nav-item mt-2 mt-md-0 ms-md-3">
-              <button type="button" id="btnCarrinho" class="btn-carrinho-topo w-100 w-md-auto" aria-controls="carrinhoPainel" aria-expanded="false">
-                Carrinho <span id="contadorCarrinho" class="badge rounded-pill">0</span>
-              </button>
-            </li>
           </ul>
         </div>
       </div>
@@ -45,7 +39,6 @@
     <section id="inicio" class="hero-section text-white d-flex align-items-center py-5">
       <div class="container">
         <div class="row align-items-center g-4 gx-md-5">
-          <!-- Alterado para text-start -->
           <div class="col-12 col-md-7 text-start">
             <p class="hero-etiqueta fw-semibold mb-2">Nova Coleção</p>
             <h1 class="hero-titulo mb-3">Supere seus limites</h1>
@@ -111,63 +104,6 @@
     </section>
   </main>
 
-  <!-- ===== OFERTA RELÂMPAGO ===== -->
-  <input type="checkbox" id="toggle-oferta" class="oferta-checkbox" aria-hidden="true">
-  <div class="oferta-flutuante">
-    <div class="oferta-painel-container">
-      <div class="card oferta-painel shadow border-0">
-        <div class="card-body text-center">
-          <span class="badge text-bg-dark mb-2">Oferta relâmpago</span>
-          <h2 class="h5 fw-bold">Até 30% de desconto em tênis selecionados</h2>
-          <p class="mb-3">Por tempo limitado</p>
-          <a href="pages/sapatos.html" id="ofertaBtn" class="btn btn-pedir w-100">Aproveitar agora</a>
-        </div>
-      </div>
-    </div>
-    <label for="toggle-oferta" class="oferta-bolinha" role="button" tabindex="0" aria-label="Abrir oferta relâmpago">
-      <span class="oferta-pct">-30%</span>
-      <small>Oferta</small>
-    </label>
-  </div>
-
-  <!-- ===== CARRINHO ===== -->
-  <div class="carrinho-fundo" id="carrinhoFundo"></div>
-  <aside class="carrinho-painel" id="carrinhoPainel" aria-label="Carrinho de compras" inert>
-    <div class="carrinho-topo">
-      <h2 class="h5 mb-0">Seu carrinho</h2>
-      <button type="button" class="btn-fechar" id="btnFecharCarrinho" aria-label="Fechar carrinho">&times;</button>
-    </div>
-    <div class="carrinho-corpo">
-      <ul id="itensCarrinho" class="list-unstyled mb-0"></ul>
-      <div class="carrinho-totais">
-        <p class="d-flex justify-content-between mb-1" id="linhaEconomia" hidden>
-          <span>Você economizou</span> <strong id="valorEconomia">R$ 0,00</strong>
-        </p>
-        <p class="d-flex justify-content-between h5 mb-0">
-          <span>Total</span> <strong id="valorTotal">R$ 0,00</strong>
-        </p>
-      </div>
-      <form id="formPedido" class="form-pedido" novalidate>
-        <h3 class="h6 mb-3">Finalizar compra</h3>
-        <div class="mb-3">
-          <label for="campoNome" class="form-label">Nome completo</label>
-          <input type="text" id="campoNome" class="form-control" autocomplete="name" required>
-        </div>
-        <div class="mb-3">
-          <label for="campoEmail" class="form-label">E-mail</label>
-          <input type="email" id="campoEmail" class="form-control" autocomplete="email" required>
-        </div>
-        <div class="mb-3">
-          <label for="campoEndereco" class="form-label">Endereço de entrega</label>
-          <input type="text" id="campoEndereco" class="form-control" autocomplete="street-address" required>
-        </div>
-        <div id="mensagemPedido" role="status" aria-live="polite"></div>
-        <button type="submit" class="btn btn-pedir w-100">Finalizar compra</button>
-      </form>
-    </div>
-  </aside>
-
-  <!-- Rodapé corrigido para text-start -->
   <footer id="equipe" class="footer-premium py-5">
     <div class="container">
       <h2 class="h3 text-uppercase mb-4 text-start">Equipe</h2>
