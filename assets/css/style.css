@@ -516,3 +516,182 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
     transition: none !important;
   }
 }
+
+/* =========================================
+   MEU CÓDIGO: MODO ESCURO, FORMULÁRIO E LOGO
+   ========================================= */
+
+/* ---------- 1) Logo Clicável ---------- */
+.logo-toggle {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+.logo-toggle:hover {
+  color: var(--nike-dourado) !important;
+  transform: scale(1.02);
+}
+
+/* ---------- 2) Modo Escuro Global (Corrigido) ---------- */
+
+/* Força o fundo geral e das tags principais */
+html.modo-escuro,
+html.modo-escuro body,
+html.modo-escuro main,
+html.modo-escuro section,
+html.modo-escuro #produtos {
+  background-color: #121212 !important;
+  color: #faf9f6 !important;
+}
+
+/* Corrige a Navbar */
+html.modo-escuro .navbar-glass {
+  background: rgba(18, 18, 18, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+html.modo-escuro .navbar-brand,
+html.modo-escuro .navbar .nav-link:hover,
+html.modo-escuro .navbar .nav-link.active {
+  color: #ffffff !important;
+}
+html.modo-escuro .navbar .nav-link {
+  color: var(--nike-cinza-texto) !important;
+}
+
+/* Corrige a Hero Section (que no código original tem gradiente preto) */
+html.modo-escuro .hero-section {
+  background: #121212 !important; /* Remove o gradiente e coloca a cor escura plana */
+}
+html.modo-escuro .hero-section::before {
+  opacity: 0.5; /* Deixa a gradezinha de fundo mais sutil */
+}
+html.modo-escuro .hero-titulo {
+  color: #faf9f6 !important;
+}
+html.modo-escuro .hero-section .lead {
+  color: var(--nike-cinza-texto) !important;
+}
+
+/* Corrige os Cards */
+html.modo-escuro .card-premium {
+  background: #1e1e1e !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+html.modo-escuro .card-premium .img-box {
+  background: #161616 !important; /* Tira o gradiente branco das imagens */
+}
+html.modo-escuro .card-premium .card-title,
+html.modo-escuro .card-premium .preco,
+html.modo-escuro h1,
+html.modo-escuro h2,
+html.modo-escuro h3 {
+  color: #faf9f6 !important;
+}
+html.modo-escuro .text-secondary {
+  color: var(--nike-cinza-texto) !important;
+}
+
+/* Botões */
+html.modo-escuro .card-premium .btn-pedir {
+  --bs-btn-color: #faf9f6;
+  --bs-btn-bg: rgba(255, 255, 255, 0.05);
+  --bs-btn-border-color: rgba(255, 255, 255, 0.2);
+  --bs-btn-hover-color: var(--nike-preto);
+  --bs-btn-hover-bg: var(--nike-dourado);
+  --bs-btn-hover-border-color: var(--nike-dourado);
+}
+
+/* ---------- 3) Formulário de Contato (Claro e Escuro) ---------- */
+#contato {
+  background-color: var(--nike-creme-hover);
+}
+html.modo-escuro #contato {
+  background-color: #161616 !important;
+}
+
+.contato-card {
+  background-color: #ffffff;
+  border: 1px solid var(--nike-borda);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.4s ease;
+}
+html.modo-escuro .contato-card {
+  background-color: #1e1e1e;
+  border-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.contato-link {
+  color: var(--nike-preto) !important;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.contato-link:hover {
+  color: var(--nike-dourado) !important;
+}
+.contato-texto {
+  color: var(--nike-preto);
+}
+html.modo-escuro .contato-link,
+html.modo-escuro .contato-texto {
+  color: #faf9f6 !important;
+}
+html.modo-escuro .contato-link:hover {
+  color: var(--nike-dourado) !important;
+}
+
+.contato-card .form-control {
+  background-color: var(--nike-creme);
+  border-color: var(--nike-borda);
+}
+html.modo-escuro .contato-card .form-control {
+  background-color: #121212;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #faf9f6;
+}
+
+.form-contato .form-control {
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-contato .form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--nike-preto);
+}
+html.modo-escuro .form-contato .form-label {
+  color: #faf9f6;
+}
+.form-contato .erro {
+  display: block;
+  min-height: 1.2rem;
+  color: #cc3333;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+.form-contato .contador {
+  font-size: 0.8rem;
+  color: var(--nike-cinza-texto);
+}
+
+.form-contato .form-control.is-invalid {
+  border-color: #dc3545;
+  background-image: none;
+}
+.form-contato .form-control.is-valid {
+  border-color: #198754;
+  background-image: none;
+}
+html.modo-escuro .form-contato .form-control.is-valid { border-color: #2ecc71; }
+html.modo-escuro .form-contato .form-control.is-invalid { border-color: #e74c3c; }
+
+/* Ajuste do Select de Ordenação no Escuro */
+html.modo-escuro .form-select {
+  background-color: #1e1e1e;
+  color: #faf9f6;
+  border-color: rgba(255, 255, 255, 0.1);
+}

@@ -6,22 +6,34 @@
   <meta name="description" content="Nike Store: as melhores marcas de tênis, meias e roupas esportivas.">
   <title>Nike Store</title>
 
+ <script>
+    (function() {
+      if (localStorage.getItem("tema") === "escuro" || (!localStorage.getItem("tema") && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add("modo-escuro");
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@400;600;700&family=Limelight&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/meu-estilo.css">
 </head>
 <body>
   <header>
     <nav class="navbar navbar-expand-md navbar-dark navbar-glass">
       <div class="container">
-        <a class="navbar-brand" href="index.html">Nike Store</a>
+        <!-- Corrigido: O link do logo não deve ter "../" no index -->
+        <a class="navbar-brand logo-toggle" id="logo" href="index.html">Nike Store</a>
+        
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
           <span class="navbar-toggler-icon"></span>
         </button>
+        
         <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Início</a></li>
@@ -46,7 +58,6 @@
     <section id="inicio" class="hero-section text-white d-flex align-items-center py-5">
       <div class="container">
         <div class="row align-items-center g-4 gx-md-5">
-          <!-- Alterado para text-start -->
           <div class="col-12 col-md-7 text-start">
             <p class="hero-etiqueta fw-semibold mb-2">Nova Coleção</p>
             <h1 class="hero-titulo mb-3">Supere seus limites</h1>
@@ -111,65 +122,120 @@
       </div>
     </section>
 
-  
-
-  <!-- ===== OFERTA RELÂMPAGO ===== -->
-  <input type="checkbox" id="toggle-oferta" class="oferta-checkbox" aria-hidden="true">
-  <div class="oferta-flutuante">
-    <div class="oferta-painel-container">
-      <div class="card oferta-painel shadow border-0">
-        <div class="card-body text-center">
-          <span class="badge text-bg-dark mb-2">Oferta relâmpago</span>
-          <h2 class="h5 fw-bold">Até 30% de desconto em tênis selecionados</h2>
-          <p class="mb-3">Por tempo limitado</p>
-          <a href="pages/sapatos.html" id="ofertaBtn" class="btn btn-pedir w-100">Aproveitar agora</a>
+    <!-- ===== OFERTA RELÂMPAGO ===== -->
+    <input type="checkbox" id="toggle-oferta" class="oferta-checkbox" aria-hidden="true">
+    <div class="oferta-flutuante">
+      <div class="oferta-painel-container">
+        <div class="card oferta-painel shadow border-0">
+          <div class="card-body text-center">
+            <span class="badge text-bg-dark mb-2">Oferta relâmpago</span>
+            <h2 class="h5 fw-bold">Até 30% de desconto em tênis selecionados</h2>
+            <p class="mb-3">Por tempo limitado</p>
+            <a href="pages/sapatos.html" id="ofertaBtn" class="btn btn-pedir w-100">Aproveitar agora</a>
+          </div>
         </div>
       </div>
+      <label for="toggle-oferta" class="oferta-bolinha" role="button" tabindex="0" aria-label="Abrir oferta relâmpago">
+        <span class="oferta-pct">-30%</span>
+        <small>Oferta</small>
+      </label>
     </div>
-    <label for="toggle-oferta" class="oferta-bolinha" role="button" tabindex="0" aria-label="Abrir oferta relâmpago">
-      <span class="oferta-pct">-30%</span>
-      <small>Oferta</small>
-    </label>
-  </div>
 
-  <!-- ===== CARRINHO ===== -->
-  <div class="carrinho-fundo" id="carrinhoFundo"></div>
-  <aside class="carrinho-painel" id="carrinhoPainel" aria-label="Carrinho de compras" inert>
-    <div class="carrinho-topo">
-      <h2 class="h5 mb-0">Seu carrinho</h2>
-      <button type="button" class="btn-fechar" id="btnFecharCarrinho" aria-label="Fechar carrinho">&times;</button>
-    </div>
-    <div class="carrinho-corpo">
-      <ul id="itensCarrinho" class="list-unstyled mb-0"></ul>
-      <div class="carrinho-totais">
-        <p class="d-flex justify-content-between mb-1" id="linhaEconomia" hidden>
-          <span>Você economizou</span> <strong id="valorEconomia">R$ 0,00</strong>
-        </p>
-        <p class="d-flex justify-content-between h5 mb-0">
-          <span>Total</span> <strong id="valorTotal">R$ 0,00</strong>
-        </p>
+    <!-- ===== CARRINHO ===== -->
+    <div class="carrinho-fundo" id="carrinhoFundo"></div>
+    <aside class="carrinho-painel" id="carrinhoPainel" aria-label="Carrinho de compras" inert>
+      <div class="carrinho-topo">
+        <h2 class="h5 mb-0">Seu carrinho</h2>
+        <button type="button" class="btn-fechar" id="btnFecharCarrinho" aria-label="Fechar carrinho">&times;</button>
       </div>
-      <form id="formPedido" class="form-pedido" novalidate>
-        <h3 class="h6 mb-3">Finalizar compra</h3>
-        <div class="mb-3">
-          <label for="campoNome" class="form-label">Nome completo</label>
-          <input type="text" id="campoNome" class="form-control" autocomplete="name" required>
+      <div class="carrinho-corpo">
+        <ul id="itensCarrinho" class="list-unstyled mb-0"></ul>
+        <div class="carrinho-totais">
+          <p class="d-flex justify-content-between mb-1" id="linhaEconomia" hidden>
+            <span>Você economizou</span> <strong id="valorEconomia">R$ 0,00</strong>
+          </p>
+          <p class="d-flex justify-content-between h5 mb-0">
+            <span>Total</span> <strong id="valorTotal">R$ 0,00</strong>
+          </p>
         </div>
-        <div class="mb-3">
-          <label for="campoEmail" class="form-label">E-mail</label>
-          <input type="email" id="campoEmail" class="form-control" autocomplete="email" required>
-        </div>
-        <div class="mb-3">
-          <label for="campoEndereco" class="form-label">Endereço de entrega</label>
-          <input type="text" id="campoEndereco" class="form-control" autocomplete="street-address" required>
-        </div>
-        <div id="mensagemPedido" role="status" aria-live="polite"></div>
-        <button type="submit" class="btn btn-pedir w-100">Finalizar compra</button>
-      </form>
-    </div>
-  </aside>
+        <form id="formPedido" class="form-pedido" novalidate>
+          <h3 class="h6 mb-3">Finalizar compra</h3>
+          <div class="mb-3">
+            <label for="campoNome" class="form-label">Nome completo</label>
+            <input type="text" id="campoNome" class="form-control" autocomplete="name" required>
+          </div>
+          <div class="mb-3">
+            <label for="campoEmail" class="form-label">E-mail</label>
+            <input type="email" id="campoEmail" class="form-control" autocomplete="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="campoEndereco" class="form-label">Endereço de entrega</label>
+            <input type="text" id="campoEndereco" class="form-control" autocomplete="street-address" required>
+          </div>
+          <div id="mensagemPedido" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn btn-pedir w-100">Finalizar compra</button>
+        </form>
+      </div>
+    </aside>
 
-  <!-- Rodapé corrigido para text-start -->
+    <!-- ===== SEÇÃO DE CONTATO (A SUA PARTE) ===== -->
+   <section id="contato" class="py-5">
+      <div class="container py-5">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-lg-5">
+            <p class="hero-etiqueta text-uppercase fw-bold mb-3" style="letter-spacing: 2px; color: var(--nike-dourado-escuro);">Atendimento</p>
+            <h2 class="display-5 fw-normal text-uppercase mb-4" style="font-family: var(--font-titulo); line-height: 1.1;">Fale com<br>a nossa equipe</h2>
+            <p class="text-secondary mb-5" style="font-size: 1.1rem; max-width: 90%;">
+              Tem alguma dúvida sobre tamanhos, entrega ou pedidos? Envie sua mensagem e responderemos o mais breve possível.
+            </p>
+            
+            <div class="d-flex flex-column gap-4">
+              <div>
+                <p class="text-uppercase small fw-bold text-muted mb-1" style="letter-spacing: 1px;">E-mail</p>
+                <a href="mailto:contato@nikestore.com.br" class="contato-link fs-5">contato@nikestore.com.br</a>
+              </div>
+              <div>
+                <p class="text-uppercase small fw-bold text-muted mb-1" style="letter-spacing: 1px;">Horário</p>
+                <p class="contato-texto fs-5 mb-0">Segunda a Sexta, das 8h às 18h</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div class="card contato-card border-0">
+              <div class="card-body p-4 p-md-5">
+                <form id="formContato" class="form-contato" novalidate>
+                  <div class="mb-4">
+                    <label for="nome" class="form-label">Nome completo</label>
+                    <input type="text" id="nome" class="form-control" placeholder="Como podemos te chamar?">
+                    <small class="erro" id="erro-nome" role="alert"></small>
+                  </div>
+                  
+                  <div class="mb-4">
+                    <label for="email" class="form-label">E-mail</label>
+                    <input type="text" id="email" class="form-control" placeholder="seu.melhor@email.com" inputmode="email" autocomplete="email">
+                    <small class="erro" id="erro-email" role="alert"></small>
+                  </div>
+                  
+                  <div class="mb-4">
+                    <label for="mensagem" class="form-label">Mensagem</label>
+                    <textarea id="mensagem" class="form-control" rows="4" maxlength="200" placeholder="Escreva aqui a sua dúvida..."></textarea>
+                    <div class="d-flex justify-content-between mt-2">
+                      <small class="erro" id="erro-mensagem" role="alert"></small>
+                      <small class="contador" id="contador">0/200</small>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-pedir w-100 py-3 mt-2">Enviar mensagem</button>
+                  <div id="retornoForm" class="mt-4" role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer id="equipe" class="footer-premium py-5">
     <div class="container">
       <h2 class="h3 text-uppercase mb-4 text-start">Equipe</h2>
@@ -194,10 +260,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   
-  <!-- Script dos colegas (Carrinho e Oferta) -->
   <script src="assets/js/script.js"></script>
-
-  <!-- Seus scripts modulares -->
-  <script src="assets/js/01-menu-hamburguer.js"></script>
+  <script src="assets/js/04-modo-escuro-e-contato.js"></script>
+  
 </body>
 </html>
