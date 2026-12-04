@@ -1,6 +1,24 @@
 /* =========================================
-   PALETA EDITORIAL PREMIUM (UNIFICADO)
+   FILTRO DE CATEGORIA (SELECT)
    ========================================= */
+label[for^="filtro-"] {
+  color: var(--nike-preto);
+  font-weight: 600;
+}
+
+.form-select {
+  background-color: #ffffff;
+  color: var(--nike-preto);
+  border-color: rgba(0, 0, 0, 0.2);
+  border-radius: 0.75rem;
+}
+
+.form-select:focus {
+  background-color: #ffffff;
+  color: var(--nike-preto);
+  border-color: var(--nike-dourado);
+  box-shadow: 0 0 0 0.25rem rgba(240, 216, 2, 0.25);
+}
 :root {
   --nike-creme: #f4f1ea;
   --nike-creme-hover: #dfd9cc;
@@ -19,6 +37,14 @@
   --shadow-glow: 0 0 30px rgba(212, 175, 55, 0.15);
   --radius-lg: 1.5rem;
 }
+.form-select option:checked,
+.form-select option:hover {
+  background-color: var(--nike-dourado);
+  color: var(--nike-preto);
+}
+/* =========================================
+   PALETA EDITORIAL PREMIUM (UNIFICADO)
+   ========================================= */
 
 html, body {
   overflow-x: hidden;
